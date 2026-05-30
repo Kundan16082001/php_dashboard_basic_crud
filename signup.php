@@ -5,39 +5,31 @@ include 'db.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = trim($_POST["username"]);
     $email = trim($_POST["email"]);
-    $password = $Post["password"];
+    $password = $_POST["password"];
 
     // Basic Validations
 
-    if ($username&&$email&&$password) {
+    if ($username && $email && $password) {
         // hash the password
         $hashed_password = password_hash($password,PASSWORD_DEFAULT);
 
         // Insert into database
-        $stmt = $conn->prepare("INSERT INTO users (username,email,pasword) VALUES (?,?,?)");
-        $stmt = bind_param("sss",$username,$email,$hashed_password);
+        $stmt = $conn->prepare("INSERT INTO users (username,email,password) VALUES (?,?,?)");
+        $stmt->bind_param("sss",$username,$email,$hashed_password);
 
         if ($stmt->execute()) {
-            header("Location: Login.php");
+            header("Location: login.php");
             exit();
         }else {
             $error = "Error: " . $stmt->error;
         }
 
         $stmt->close();
+    } else {
+        $error = "ALL FIELD ARE REQUIRED";
     }
-
-
-
-
-
 }
-
-
-
-
-
-
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -50,6 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <div class="container">
         <h2>Sign Up</h2>
+        <?php if (isset($error)) { echo "<p style='color: red;'>$error</p>"; } ?> 
         <form action="" method="POST">
             <input type="text" name="username" placeholder="Username" required />
             <input type="email" name="email" placeholder="Email" required />
@@ -62,4 +55,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </body>
 </html>
 
-?>
+  
