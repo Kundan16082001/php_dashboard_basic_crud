@@ -1,0 +1,65 @@
+<?php
+session_start();
+include 'db.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = trim($_POST["username"]);
+    $email = trim($_POST["email"]);
+    $password = $Post["password"];
+
+    // Basic Validations
+
+    if ($username&&$email&&$password) {
+        // hash the password
+        $hashed_password = password_hash($password,PASSWORD_DEFAULT);
+
+        // Insert into database
+        $stmt = $conn->prepare("INSERT INTO users (username,email,pasword) VALUES (?,?,?)");
+        $stmt = bind_param("sss",$username,$email,$hashed_password);
+
+        if ($stmt->execute()) {
+            header("Location: Login.php");
+            exit();
+        }else {
+            $error = "Error: " . $stmt->error;
+        }
+
+        $stmt->close();
+    }
+
+
+
+
+
+}
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | Php Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form action="" method="POST">
+            <input type="text" name="username" placeholder="Username" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p>Already have an account? <a href="login.php">Login</a></p>
+    </div>    
+</body>
+</html>
+
+?>
